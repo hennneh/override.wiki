@@ -79,6 +79,14 @@ int __cdecl main(int argc, const char **argv, const char **envp)
 
 We can see that the number we input is being subtracted by `322424845` and then a function is called, that launches a shell, depending on what output we have. The cases for the output range from 1 to 21. This we can easily bruteforce. 
 
-```shell
+If we subtract 18 from the 322424845 we get the input that spawns our shell:
 
+```shell
+level03@OverRide:~$ ./level03
+***********************************
+*               level03         ** 
+***********************************
+Password:322424827
+$ cat /home/users/level04/.pass
+kgv3tkEb9h2mLkRsPkXRfc2mHbjMxQzvb2FrgKkf
 ```
