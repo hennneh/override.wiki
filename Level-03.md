@@ -76,3 +76,9 @@ int __cdecl main(int argc, const char **argv, const char **envp)
   return 0;
 }
 ```
+
+We can see that the number we input is being subtracted by `322424845` and then a function is called, that launches a shell, depending on what output we have. The cases for the output range from 1 to 21. This we can easily bruteforce. 
+
+```shell
+
+```
