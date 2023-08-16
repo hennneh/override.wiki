@@ -2,7 +2,7 @@ Upon login we're greeted by the usual information:
 
 ```shell
 RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
-Partial RELRO   No canary found   NX enabled    No PIE          No RPATH   No RUNPATH   /home/users/level00/level00
+Partial RELRO   No canary found   NX enabled    No PIE          No RPATH   No RUNPATH   /home/users/level01/level01
 ```
 
 There is a SUID binary owned by `level02` which prompts for a username, which we don't have. Let's look at the decompiled code:
