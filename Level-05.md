@@ -40,7 +40,7 @@ Environment vector:
 
 So our shellcode is at address `0xffffd501 + 2`. In the source code, there's only one location where we can overwrite which will get called, which is the function `exit`. So we will overwrite `exit` on the `.got.plt` table so that when `exit` is called, it will call our shellcode instead.
 
-exit address on `.got.plt` is at 00x080497e0.
+exit address on `.got.plt` is at 0x080497e0.
 
 We also split the overwrite into 2 part so 2 bytes each, because `0xffffd503` will require a big padding to write and it doesn't work. So we will write `0xd503` into first half and `0xffff` into second half. With that we can build our payload:
 
