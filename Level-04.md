@@ -45,8 +45,11 @@ Looking at the source code, it looks like we can overflow the buffer `s` and ove
 We will be doing return2libc. We need the address of `system`, `/bin/sh` and `exit`. Which is same address as in level01 because we're linking to same libc. With these we should be able to build the payload as follow and execute.
 
 payload: [filling the buffer] + [system] + [exit] + [/bin/sh]
+
 system: 0xf7e6aed0
+
 exit: 0xf7e5eb70
+
 /bin/sh: 0xf7f897ec
 
 ```shell
