@@ -18,3 +18,11 @@ int __cdecl main(int argc, const char **argv, const char **envp)
   return result;
 }
 ```
+
+```shell
+                                               -134415680
+whoami
+level06
+cat /home/users/level06/.pass
+h4GtNnaMs2kZFN92ymTr2DcJHAzMfzLW25Ep59mq
+```
