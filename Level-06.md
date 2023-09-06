@@ -1,3 +1,8 @@
+```shell
+RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
+Partial RELRO   Canary found      NX enabled    No PIE          No RPATH   No RUNPATH
+```
+
 ```C
 BOOL __cdecl auth(int a1, int a2)
 {
