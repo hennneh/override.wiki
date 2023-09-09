@@ -1,7 +1,25 @@
+Upon login we're greeted by the usual message. This time we have a STACK CANARY.
+
 ```shell
 RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
 Partial RELRO   Canary found      NX enabled    No PIE          No RPATH   No RUNPATH
 ```
+
+When running the binary, it prompts us to enter a **login** and a **serial**.
+
+```shell
+level06@OverRide:~$ ./level06
+***********************************
+*		level06		  *
+***********************************
+-> Enter Login: asdfjk
+***********************************
+***** NEW ACCOUNT DETECTED ********
+***********************************
+-> Enter Serial: 1234
+```
+
+Copy the binary and decompile it.
 
 ```C
 BOOL __cdecl auth(int a1, int a2)
@@ -58,6 +76,8 @@ int __cdecl main(int argc, const char **argv, const char **envp)
 }
 ```
 
+We can see that the program asks for a login that is longer than 5 characters. The serial has to be only positive numbers. It then does some bitwise operation on it and compares it with our input. Unfortunately we can't simply look at the value with **GDB** as the ``trace()`` call would end the program early. However, we can simply run their code in a different program and print the serial this way. This would be the code:
+
 ```c
 int main() {
     char *loginStr = "abcdef";
@@ -73,4 +93,23 @@ int main() {
     printf("%d\n", v4);
     return 0;
 }
+```
+
+Running it gives us ``6232802``. With this we solved the level.
+
+```shell
+level06@OverRide:~$ ./level06
+***********************************
+*		level06		  *
+***********************************
+-> Enter Login: abcdef
+***********************************
+***** NEW ACCOUNT DETECTED ********
+***********************************
+-> Enter Serial: 6232802
+Authenticated!
+$ whoami
+level07
+$ cat /home/users/level07/.pass
+GbcPDRgsFK77LNnnuh7QyFYA2942Gp8yKj9KrWD8
 ```
