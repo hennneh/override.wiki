@@ -76,7 +76,7 @@ int __cdecl main(int argc, const char **argv, const char **envp)
 }
 ```
 
-We can see that the program asks for a login that is longer than 5 characters. The serial has to be only positive numbers. It then does some bitwise operation on it and compares it with our input. Unfortunately we can't simply look at the value with **GDB** as the ``trace()`` call would end the program early. However, we can simply run their code in a different program and print the serial this way. This would be the code:
+We can see that the program asks for a login that is longer than 5 characters. The serial has to be only positive numbers. It then does some bitwise operation on it and compares it with our input. Unfortunately we can't simply look at the value with **GDB** as the ``ptrace()`` call would end the program early. However, we can simply run their code in a different program and print the serial this way. This would be the code:
 
 ```c
 int main() {
