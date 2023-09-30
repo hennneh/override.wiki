@@ -1,3 +1,35 @@
+Upon login we're greeted by the usual message. This time we have a STACK CANARY.
+
+```shell
+RELRO           STACK CANARY      NX            PIE             RPATH      RUNPATH      FILE
+Partial RELRO   Canary found      NX enabled    No PIE          No RPATH   No RUNPATH
+```
+
+The binary is a **crappy number storage service** that let's you save a number at an index.
+
+```shell
+level07@OverRide:~$ ./level07
+----------------------------------------------------
+Welcome to wil's crappy number storage service!   
+----------------------------------------------------
+Commands:                                          
+    store - store a number into the data storage    
+    read  - read a number from the data storage     
+    quit  - exit the program                        
+----------------------------------------------------
+wil has reserved some storage :>                 
+----------------------------------------------------
+Input command: store
+Number: 123
+Index: 3
+*** ERROR! ***
+This index is reserved for wil!
+*** ERROR! ***
+Failed to do store command
+```
+
+However we are unable to store data on every third index as they are reserved for will. Let's take a closer look at the source code to understand what exactly is happening.
+
 ```C
 int clear_stdin()
 {
