@@ -157,7 +157,9 @@ LABEL_13:
 }
 ```
 
-Payload
+As we can see the command line arguments are useless, because ``argv`` is cleared in at the start of the program. Same goes for the environment. Since there is no function that would spawn a shell or access a file for us we need a different way to access the `.pass`. Fortunately for us the whole premise of this program is to store data. This allows us to simply provide our own shellcode. However we need to write a custom one as we can only use two index at a time and then skip one since every third is reserved for will.
+
+Now let's build our payload and convert it into integers which we can use as input.
 
 ```
 Buffer addr: 4294956356 hex: 0xffffd544
@@ -182,6 +184,8 @@ Payload addr: 4294956360 hex: 0xffffd548
 
 \x40\xcd\x80\x90        2424360256
 ```
+
+And now run it:
 
 ```shell
 Input command: read
